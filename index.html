@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oxidation Number Challenge</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#140f3d;--card:#211a5c;--card2:#2d2478;--line:#4a3fa8;--text:#fff;--muted:#c3bdf5;--cyan:#2ee6ff;--pink:#ff5fb7;--yellow:#ffd23f;--green:#3ef08b;--red:#ff6b6b;--orange:#ff9f45}
+*{box-sizing:border-box;margin:0;padding:0}
+html{font-size:clamp(15px,.55vw + 11px,24px)}
+body{font-family:Nunito,system-ui,sans-serif;background:radial-gradient(circle at 15% 10%,#43209a 0,transparent 45%),radial-gradient(circle at 90% 85%,#0b5f8a 0,transparent 45%),var(--bg);background-attachment:fixed;color:var(--text);min-height:100vh;line-height:1.45}
+h1,h2,h3,.display{font-family:Fredoka,Nunito,system-ui,sans-serif;line-height:1.15}
+#bg{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+#bg span{position:absolute;bottom:-4rem;font-family:Fredoka,sans-serif;font-weight:600;opacity:.13;animation:rise linear infinite}
+@keyframes rise{to{transform:translateY(-120vh) rotate(360deg)}}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:50}
+#app{position:relative;z-index:1;max-width:62rem;margin:0 auto;padding:1rem}
+nav{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-bottom:1rem}
+nav .brand{font-family:Fredoka,sans-serif;font-weight:700;margin-right:auto;color:var(--cyan)}
+button{font:inherit;font-weight:800;color:var(--text);background:var(--card2);border:2px solid var(--line);border-radius:.8rem;padding:.6rem 1rem;cursor:pointer;min-height:2.75rem;transition:transform .12s,background .2s,border-color .2s}
+button:hover:not(:disabled){transform:translateY(-2px);border-color:var(--cyan)}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+button:disabled{opacity:.5;cursor:default}
+.primary{background:linear-gradient(135deg,var(--pink),#8a5bff);border-color:transparent;font-size:1.1rem}
+.small{font-size:.85rem;padding:.35rem .7rem;min-height:2.3rem}
+.card{background:rgba(33,26,92,.94);border:2px solid var(--line);border-radius:1.2rem;padding:1.25rem;margin-bottom:1rem;box-shadow:0 .6rem 2rem rgba(0,0,0,.3);animation:pop .35s ease}
+@keyframes pop{from{opacity:0;transform:translateY(.8rem)}}
+.center{text-align:center}
+.hero h1{font-size:clamp(2rem,6vw,4rem);background:linear-gradient(90deg,var(--cyan),var(--yellow),var(--pink),var(--cyan));background-size:300%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 7s linear infinite;margin:.4rem 0}
+@keyframes shine{to{background-position:300%}}
+.flask{font-size:3.5rem;display:inline-block;animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-.5rem) rotate(8deg)}}
+input,textarea,select{font:inherit;font-weight:700;background:#120d38;color:var(--text);border:2px solid var(--line);border-radius:.8rem;padding:.65rem .9rem;max-width:100%}
+textarea{width:100%;min-height:5rem;font-size:.8rem;word-break:break-all}
+.row{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+.row.c{justify-content:center}
+.grid{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr))}
+.level{text-align:left;padding:1rem;display:flex;flex-direction:column;gap:.3rem;border-top-width:.5rem}
+.level b{font-family:Fredoka,sans-serif;font-size:1.15rem}
+.level span{color:var(--muted);font-weight:700;font-size:.9rem}
+.stars{color:var(--yellow);letter-spacing:.15em;font-size:1.3rem}
+.stars i{font-style:normal;color:#584eb5}
+.muted{color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(6.5rem,1fr));gap:.6rem;margin-bottom:1rem}
+.stat{background:var(--card);border:2px solid var(--line);border-radius:1rem;padding:.5rem;text-align:center}
+.stat small{display:block;color:var(--muted);font-weight:800;font-size:.72rem}
+.stat strong{font-family:Fredoka,sans-serif;font-size:1.5rem}
+.bar{height:.8rem;background:#120d38;border-radius:1rem;overflow:hidden;margin:.35rem 0}
+.bar div{height:100%;background:linear-gradient(90deg,var(--cyan),var(--green));border-radius:1rem;transition:width .4s}
+.bar.time div{background:linear-gradient(90deg,var(--orange),var(--yellow));transition:width .25s linear}
+.bar.time.low div{background:var(--red)}
+.formula{font-family:Fredoka,sans-serif;font-size:clamp(2.2rem,8vw,4.2rem);text-align:center;margin:.6rem 0;letter-spacing:.02em}
+.formula mark{background:var(--yellow);color:#1b1450;border-radius:.4rem;padding:0 .12em}
+sub,sup{font-size:.58em;line-height:0}
+.prompt{font-size:1.25rem;font-weight:800;text-align:center;margin-bottom:.8rem}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+.opts button{font-size:1.3rem;padding:.9rem;min-height:4rem}
+.opts button.long{font-size:1.02rem}
+.opts button.right,.right-box{background:#0f7a4a!important;border-color:var(--green)!important;opacity:1!important}
+.opts button.wrong{background:#8e2b45!important;border-color:var(--red)!important;opacity:1!important;animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-.4rem)}75%{transform:translateX(.4rem)}}
+.entry{display:flex;justify-content:center;gap:.6rem;margin-bottom:.7rem}
+.entry input{width:9rem;text-align:center;font-size:1.8rem}
+.pad{display:grid;grid-template-columns:repeat(7,1fr);gap:.4rem;max-width:30rem;margin:0 auto .7rem}
+.pad button{font-size:1.2rem}
+.step{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;justify-content:space-between;background:#18124a;border-radius:.8rem;padding:.7rem;margin-bottom:.55rem}
+.step label{flex:1 1 15rem;font-weight:800}
+.step input{width:7rem;text-align:center;font-size:1.25rem}
+.step input.bad{border-color:var(--red);background:#4d1830}
+.feedback{border-width:3px}
+.feedback.good{border-color:var(--green)}
+.feedback.bad{border-color:var(--orange)}
+.feedback ol{margin:.7rem 0 .9rem 1.4rem}
+.feedback li{margin-bottom:.35rem;font-weight:700}
+.tip{background:#3b2d12;border:2px solid var(--yellow);border-radius:.8rem;padding:.7rem;margin:.7rem 0;font-weight:700}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(9rem,1fr));gap:.6rem}
+.badge{background:#18124a;border:2px solid var(--yellow);border-radius:1rem;padding:.6rem;text-align:center}
+.badge.off{border-color:var(--line);opacity:.45}
+.badge div{font-size:1.9rem}
+.badge b{display:block;font-size:.9rem}
+.badge small{color:var(--muted);font-size:.72rem}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+th,td{padding:.5rem;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--cyan)}
+tr.me{background:rgba(255,210,63,.15)}
+#toast{position:fixed;left:50%;top:1rem;transform:translateX(-50%);z-index:60;display:flex;flex-direction:column;gap:.4rem;pointer-events:none;width:max-content;max-width:92vw}
+#toast div{background:var(--yellow);color:#1b1450;font-weight:800;padding:.6rem 1.1rem;border-radius:2rem;animation:pop .3s}
+h2{margin-bottom:.7rem}
+h3{margin:.9rem 0 .5rem}
+.rules li{margin:0 0 .4rem 1.2rem}
+@media(max-width:480px){.opts{grid-template-columns:1fr}.pad{grid-template-columns:repeat(4,1fr)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="bg" aria-hidden="true"></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div id="toast" role="status"></div>
+<main id="app"></main>
+<script>
+"use strict";
+/* ---------- formatting ---------- */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function fm(f,hl){
+  const [body,ch]=f.split("^");
+  let h=body.replace(/([A-Z][a-z]?)|(\d+)/g,(m,el,n)=>n?"<sub>"+n+"</sub>":(el===hl?"<mark>"+el+"</mark>":el));
+  if(ch)h+="<sup>"+ch.replace("-","−")+"</sup>";
+  return h;
+}
+const rich=s=>s.replace(/\{([^}]+)\}/g,(m,f)=>fm(f));
+function gcd(a,b){return b?gcd(b,a%b):a}
+function num(v){
+  if(Math.abs(v)<1e-9)return"0";
+  const s=v>0?"+":"−",a=Math.abs(v);
+  for(const d of[1,2,3]){const n=a*d;if(Math.abs(n-Math.round(n))<1e-9)return s+Math.round(n)+(d>1?"/"+d:"")}
+  return s+a.toFixed(2);
+}
+const par=v=>v===0?"0":"("+num(v)+")";
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const pick=(a,n)=>shuffle(a).slice(0,n);
+
+/* ---------- question bank ---------- */
+const R={
+ O:"Oxygen is usually −2.",H:"Hydrogen is usually +1 when bonded to non-metals.",
+ G1:"Group 1 metals are always +1 in compounds.",G2:"Group 2 metals are always +2 in compounds.",
+ F:"Fluorine is always −1 in compounds.",Cl:"In this compound, chlorine is −1.",
+ Al:"Aluminium is +3 in its compounds.",SO4:"The sulfate ion, SO4, has a total charge of 2−.",
+ NH3:"NH3 is a neutral molecule, so each NH3 group adds 0.",CN:"The cyanide ligand, CN, has a charge of 1−.",
+ CO:"CO is a neutral molecule, so each CO group adds 0.",
+ Hm:"In a metal hydride, hydrogen is −1.",Op:"This is a peroxide, so each O is −1."
+};
+/* A calculation question: formula f, target element t, atoms of target n, overall charge q, known parts [symbol, value, count, reason] */
+function C(f,t,n,q,known){
+  const sum=known.reduce((s,k)=>s+k[1]*k[2],0);
+  return{id:f+"|"+t,kind:"calc",f,t,n,q,known,sum,ans:(q-sum)/n};
+}
+const O=c=>["O",-2,c,R.O],H=c=>["H",1,c,R.H];
+const G1=(e,c)=>[e,1,c,R.G1],G2=(e,c)=>[e,2,c,R.G2];
+
+function calcSteps(x){
+  const L=[];
+  L.push(x.q===0?rich("{"+x.f+"} is neutral, so all oxidation numbers add up to <b>0</b>."):rich("{"+x.f+"} is an ion, so all oxidation numbers add up to its charge, <b>"+num(x.q)+"</b>."));
+  x.known.forEach(k=>L.push(rich(k[3])+" Total from "+fm(k[0])+": "+k[2]+" × "+par(k[1])+" = <b>"+num(k[1]*k[2])+"</b>."));
+  const lhs=(x.n>1?x.n+"x":"x")+" + "+x.known.map(k=>par(k[1]*k[2])).join(" + ");
+  L.push("Let each "+x.t+" be x. Equation: <b>"+lhs+" = "+num(x.q)+"</b>");
+  const rest=x.q-x.sum;
+  L.push((x.n>1?x.n+"x":"x")+" = "+par(x.q)+" − "+par(x.sum)+" = "+num(rest));
+  if(x.n>1)L.push("Divide by the "+x.n+" "+x.t+" atoms: x = "+num(rest)+" ÷ "+x.n+" = <b>"+num(x.ans)+"</b>");
+  L.push("So the oxidation number of "+x.t+" is <b>"+num(x.ans)+"</b>."+(x.note?" "+rich(x.note):""));
+  return L;
+}
+
+/* Level 1: rules */
+function V(cat,id,f,t,ans,prompt,hint,steps){return{id,cat,kind:"val",f,t,ans,prompt,hint,steps}}
+function T(cat,id,prompt,opts,hint,steps){return{id,cat,kind:"text",prompt,right:opts[0],opts,hint,steps}}
+const free=(f,t,name)=>V("free","free|"+f,f,t,0,"What is the oxidation number of "+t+" in "+name+"?","Is this element combined with any <i>different</i> element?",[rich("{"+f+"} contains only one kind of element and has no charge. It is a <b>free element</b>."),"Rule: every atom in a free element has an oxidation number of <b>0</b>."]);
+const ion=(f,t)=>{const c=f.split("^")[1],v=(parseInt(c)||1)*(c.endsWith("-")?-1:1);return V("ion","ion|"+f,f,t,v,"What is the oxidation number of "+t+" in this ion?","Look at the small charge written at the top right.",[rich("{"+f+"} is a <b>monatomic ion</b> (one atom with a charge)."),"Rule: its oxidation number equals its charge, so "+t+" = <b>"+num(v)+"</b>."])};
+const rule=(f,t,v,why)=>V("group","rule|"+f+t,f,t,v,"What is the oxidation number of the highlighted element?",v===1?"Which group of the periodic table is "+t+" in? Group 1 is the first column.":"Which group of the periodic table is "+t+" in? Group 2 is the second column.",[why,"So "+t+" = <b>"+num(v)+"</b> in "+fm(f)+"."]);
+const oh=(f,t,v)=>V("oh","oh|"+f+t,f,t,v,"What is the oxidation number of the highlighted element?",t==="O"?"What number does oxygen usually have?":"What number does hydrogen usually have when bonded to a non-metal?",[t==="O"?R.O:R.H,"So "+t+" = <b>"+num(v)+"</b> in "+fm(f)+"."]);
+const total=(f,q)=>V("sum","sum|"+f,f,null,q,"The oxidation numbers of ALL atoms here must add up to what?","Compare with the overall charge of the particle.",["Rule: the sum of oxidation numbers equals the total charge.",rich("The charge on {"+f+"} is <b>"+num(q)+"</b>"+(q===0?" (it is neutral)":"")+", so the sum is <b>"+num(q)+"</b>.")]);
+
+const L1=[
+ free("O2","O","oxygen gas"),free("Cl2","Cl","chlorine gas"),free("Na","Na","sodium metal"),free("Fe","Fe","iron metal"),free("P4","P","white phosphorus"),free("S8","S","solid sulfur"),free("H2","H","hydrogen gas"),free("N2","N","nitrogen gas"),
+ ion("Na^+","Na"),ion("Mg^2+","Mg"),ion("Al^3+","Al"),ion("Cl^-","Cl"),ion("S^2-","S"),ion("N^3-","N"),ion("Fe^3+","Fe"),ion("Cu^2+","Cu"),
+ rule("KCl","K",1,R.G1),rule("Li2O","Li",1,R.G1),rule("NaBr","Na",1,R.G1),rule("CaCl2","Ca",2,R.G2),rule("BaO","Ba",2,R.G2),rule("MgF2","Mg",2,R.G2),
+ oh("MgO","O",-2),oh("CO2","O",-2),oh("CaO","O",-2),oh("HCl","H",1),oh("H2O","H",1),oh("CH4","H",1),
+ total("H2O",0),total("CO2",0),total("SO4^2-",-2),total("NH4^+",1),total("PO4^3-",-3),total("NO3^-",-1),
+ T("sum","t|free","Which statement about a free element is correct?",["Its oxidation number is 0","Its oxidation number is +1","Its oxidation number equals its group number","Its oxidation number is −2"],"Think of pure O<sub>2</sub> or pure iron.",["A free element is not combined with a different element.","Its oxidation number is always <b>0</b>."]),
+ T("sum","t|neutral","In a neutral compound, the sum of all oxidation numbers is…",["0","+1","−2","equal to the number of atoms"],"What is the total charge of a neutral compound?",["The sum of oxidation numbers equals the total charge.","A neutral compound has charge 0, so the sum is <b>0</b>."]),
+ T("ion","t|mono","The oxidation number of a monatomic ion is equal to…",["its charge","zero","its atomic number","its number of protons"],"Think about Na⁺ and O²⁻.",["A monatomic ion is a single charged atom.","Its oxidation number equals <b>its charge</b>."]),
+ T("oh","t|usual","What are the usual oxidation numbers of oxygen and hydrogen in compounds?",["O is −2 and H is +1","O is +2 and H is −1","O is −1 and H is +2","O is 0 and H is 0"],"Check these using water, which must add up to 0.",["Oxygen is usually <b>−2</b> and hydrogen is usually <b>+1</b>.",rich("Check with {H2O}: 2(+1) + (−2) = 0. ✔")])
+];
+
+/* Level 2 */
+const L2core=[
+ C("H2O","O",1,0,[H(2)]),C("NaCl","Cl",1,0,[G1("Na",1)]),C("MgO","Mg",1,0,[O(1)]),C("CO2","C",1,0,[O(2)]),
+ C("NH3","N",1,0,[H(3)]),C("H2SO4","S",1,0,[H(2),O(4)]),C("KMnO4","Mn",1,0,[G1("K",1),O(4)])
+];
+const L2more=[
+ C("SO2","S",1,0,[O(2)]),C("SO3","S",1,0,[O(3)]),C("CO","C",1,0,[O(1)]),C("CH4","C",1,0,[H(4)]),C("H2S","S",1,0,[H(2)]),
+ C("HNO3","N",1,0,[H(1),O(3)]),C("CaCO3","C",1,0,[G2("Ca",1),O(3)]),C("NO2","N",1,0,[O(2)]),C("HClO","Cl",1,0,[H(1),O(1)]),
+ C("MnO2","Mn",1,0,[O(2)]),C("Na2CO3","C",1,0,[G1("Na",2),O(3)]),C("PCl3","P",1,0,[["Cl",-1,3,R.Cl]])
+];
+
+/* Level 3 */
+const L3=[
+ C("SO4^2-","S",1,-2,[O(4)]),C("NO3^-","N",1,-1,[O(3)]),C("MnO4^-","Mn",1,-1,[O(4)]),C("Cr2O7^2-","Cr",2,-2,[O(7)]),
+ C("SO3^2-","S",1,-2,[O(3)]),C("NO2^-","N",1,-1,[O(2)]),C("PO4^3-","P",1,-3,[O(4)]),C("CO3^2-","C",1,-2,[O(3)]),
+ C("CrO4^2-","Cr",1,-2,[O(4)]),C("ClO4^-","Cl",1,-1,[O(4)]),C("ClO3^-","Cl",1,-1,[O(3)]),C("NH4^+","N",1,1,[H(4)]),
+ C("C2O4^2-","C",2,-2,[O(4)]),C("S2O3^2-","S",2,-2,[O(3)]),C("HCO3^-","C",1,-1,[H(1),O(3)]),
+ C("K2Cr2O7","Cr",2,0,[G1("K",2),O(7)]),C("Al2O3","Al",2,0,[O(3)]),C("P2O5","P",2,0,[O(5)]),C("N2O","N",2,0,[O(1)]),
+ C("N2O5","N",2,0,[O(5)]),C("N2H4","N",2,0,[H(4)]),C("H3PO4","P",1,0,[H(3),O(4)]),
+ C("Al2(SO4)3","S",3,0,[["Al",3,2,R.Al],O(12)]),C("Ca3(PO4)2","P",2,0,[G2("Ca",3),O(8)])
+];
+L3.find(q=>q.f==="S2O3^2-").note="This is the average value for the two S atoms.";
+
+/* Level 4 */
+function B(q,note,hint){q.note=note;q.hint=hint;return q}
+const peroxideSteps=(f,partner,count)=>[rich("{"+f+"} is a <b>peroxide</b>. It contains an O–O bond, so oxygen is not −2 here."),partner+" is +1. Total: "+count+" × (+1) = <b>"+num(count)+"</b>.","Equation: "+par(count)+" + 2x = 0","2x = "+num(-count)+", so x = <b>"+num(-count/2)+"</b>"];
+function P(f,partner){const q=C(f,"O",2,0,[[partner,1,2,partner==="H"?R.H:R.G1]]);q.steps=peroxideSteps(f,partner,2);q.hint="This compound is a peroxide. Work out O from "+partner+", which is +1.";return q}
+const L4core=[
+ P("H2O2","H"),
+ B(C("OF2","O",1,0,[["F",-1,2,R.F]]),"Oxygen is positive here because fluorine is more electronegative than oxygen.","Fluorine is the most electronegative element. It is always −1."),
+ {id:"Fe3O4|avg",kind:"val",f:"Fe3O4",t:"Fe",ans:8/3,opts:[8/3,2,3,-8/3],prompt:"What is the AVERAGE oxidation number of Fe?",hint:"Find the total from 4 oxygen atoms, then share the balance equally between 3 Fe atoms.",steps:["4 O atoms: 4 × (−2) = <b>−8</b>.","Fe<sub>3</sub>O<sub>4</sub> is neutral: 3x + (−8) = 0.","3x = +8, so x = <b>+8/3</b> (about +2.67).","A fraction is an average. The solid really contains one Fe<sup>2+</sup> and two Fe<sup>3+</sup> ions."]}
+];
+const L4more=[
+ T("x","Fe3O4|ions","Fe<sub>3</sub>O<sub>4</sub> contains Fe<sup>2+</sup> and Fe<sup>3+</sup> ions. Which mix is correct?",["One Fe²⁺ and two Fe³⁺","Two Fe²⁺ and one Fe³⁺","Three Fe²⁺","Three Fe³⁺"],"The three iron ions must add up to +8.",["4 O atoms give 4 × (−2) = −8, so the 3 Fe ions must total <b>+8</b>.","(+2) + (+3) + (+3) = +8. ✔","So there is <b>one Fe<sup>2+</sup> and two Fe<sup>3+</sup></b>."]),
+ P("Na2O2","Na"),
+ B(C("NaH","H",1,0,[G1("Na",1)]),"This is a metal hydride, an exception to the usual +1.","Sodium is in Group 1. Which element must balance it?"),
+ B(C("CaH2","H",2,0,[G2("Ca",1)]),"This is a metal hydride, an exception to the usual +1.","Calcium is in Group 2. Share the balance between two H atoms."),
+ B(C("O2F2","O",2,0,[["F",-1,2,R.F]]),"Fluorine forces oxygen to be positive.","Start with fluorine, which is always −1."),
+ {id:"KO2|O",kind:"val",f:"KO2",t:"O",ans:-.5,opts:[-.5,-1,-2,.5],prompt:"What is the average oxidation number of O in this superoxide?",hint:"K is +1. Two O atoms share the balance.",steps:["K is in Group 1, so K = <b>+1</b>.","Neutral compound: (+1) + 2x = 0.","2x = −1, so x = <b>−1/2</b>.","KO<sub>2</sub> is a superoxide, so oxygen is not −2."]},
+ {id:"Na2S4O6|S",kind:"val",f:"Na2S4O6",t:"S",ans:2.5,opts:[2.5,2,6,-2.5],prompt:"What is the average oxidation number of S?",hint:"2 Na and 6 O are known. Divide the balance by 4.",steps:["2 Na: 2 × (+1) = +2. 6 O: 6 × (−2) = −12.","Neutral: 4x + 2 − 12 = 0.","4x = +10, so x = <b>+5/2</b> (+2.5).","This is an average over the four S atoms."]},
+ B(C("Na2S2O3","S",2,0,[G1("Na",2),O(3)]),"This is the average value for the two S atoms.","Find the totals for Na and O first. There are two S atoms."),
+ B(C("K4[Fe(CN)6]","Fe",1,0,[G1("K",4),["CN",-1,6,R.CN]]),"","Treat each CN group as one unit with charge 1−."),
+ B(C("K3[Fe(CN)6]","Fe",1,0,[G1("K",3),["CN",-1,6,R.CN]]),"","Treat each CN group as one unit with charge 1−."),
+ B(C("[Cu(NH3)4]^2+","Cu",1,2,[["NH3",0,4,R.NH3]]),"","NH3 is neutral. Look at the charge on the whole ion."),
+ B(C("[Co(NH3)6]Cl3","Co",1,0,[["NH3",0,6,R.NH3],["Cl",-1,3,R.Cl]]),"","NH3 adds nothing. Each Cl is −1."),
+ B(C("K2PtCl6","Pt",1,0,[G1("K",2),["Cl",-1,6,R.Cl]]),"","K is +1 and each Cl is −1."),
+ B(C("Ni(CO)4","Ni",1,0,[["CO",0,4,R.CO]]),"A transition metal can have an oxidation number of 0 in a compound.","CO is a neutral molecule."),
+ B(C("Fe2(SO4)3","Fe",2,0,[["SO4",-2,3,R.SO4]]),"","Treat each sulfate group as one unit with charge 2−."),
+ C("K2MnO4","Mn",1,0,[G1("K",2),O(4)]),C("V2O5","V",2,0,[O(5)]),C("VO^2+","V",1,2,[O(1)]),C("Cu2O","Cu",2,0,[O(1)]),C("Mn2O7","Mn",2,0,[O(7)]),C("FeCl3","Fe",1,0,[["Cl",-1,3,R.Cl]]),
+ {id:"NH4NO3|N",kind:"val",f:"NH4NO3",t:"N",ans:"−3 and +5",opts:["−3 and +5","+1 and +1","−3 and −5","+3 and +5"],text:true,prompt:"NH<sub>4</sub>NO<sub>3</sub> has two N atoms. What are their oxidation numbers (in NH<sub>4</sub><sup>+</sup>, then in NO<sub>3</sub><sup>−</sup>)?",hint:"Split the compound into its two ions and solve each one.",steps:["Split into ions: NH<sub>4</sub><sup>+</sup> and NO<sub>3</sub><sup>−</sup>.","In NH<sub>4</sub><sup>+</sup>: x + 4(+1) = +1, so x = <b>−3</b>.","In NO<sub>3</sub><sup>−</sup>: y + 3(−2) = −1, so y = <b>+5</b>."]}
+];
+
+const LEVELS=[
+ {name:"Oxidation Number Rules",icon:"📘",time:30,col:"#2ee6ff",desc:"Learn the basic rules."},
+ {name:"Find the Missing Number",icon:"🔍",time:60,col:"#3ef08b",desc:"Solve for the highlighted element."},
+ {name:"Challenge Mode",icon:"⚡",time:90,col:"#ffd23f",desc:"Polyatomic ions and step-by-step solving."},
+ {name:"Boss Challenge",icon:"🐉",time:90,col:"#ff5fb7",desc:"Peroxides, exceptions and transition metals."}
+];
+const PER=10,PASS=7;
+function buildLevel(i){
+  let list;
+  if(i===0)list=["free","ion","group","oh","sum"].flatMap(c=>pick(L1.filter(q=>q.cat===c),2));
+  if(i===1)list=pick(L2core,5).concat(pick(L2more,5));
+  if(i===2){const must=L3.filter(q=>["SO4^2-","NO3^-","MnO4^-","Cr2O7^2-"].includes(q.f));list=must.concat(pick(L3.filter(q=>!must.includes(q)),6))}
+  if(i===3)list=L4core.concat(pick(L4more,7));
+  list=shuffle(list);
+  let modes;
+  if(i===2)modes=shuffle(["steps","steps","steps","steps","steps","mc","mc","mc","type","type"]);
+  else modes=shuffle(["mc","mc","mc","mc","mc","mc","type","type","type","type"]);
+  return list.map((q,k)=>{
+    let mode=modes[k];
+    const whole=typeof q.ans==="number"&&Number.isInteger(q.ans);
+    if(q.kind==="text"||!whole)mode="mc";
+    if(mode==="steps"&&q.kind!=="calc")mode="type";
+    return{q,mode,options:mode==="mc"?makeOptions(q):null};
+  });
+}
+function makeOptions(q){
+  if(q.kind==="text")return shuffle(q.opts).map(o=>({label:o,ok:o===q.right}));
+  if(q.opts)return shuffle(q.opts).map(o=>({label:q.text?o:num(o),val:o,ok:o===q.ans}));
+  const a=q.ans,c=[];
+  if(a!==0)c.push(-a);
+  if(q.n>1)c.push(a*q.n);
+  const near=shuffle([a+1,a-1,a+2,a-2,0,1,-1,2,-2]);
+  const wrong=[];
+  for(const v of shuffle(c).concat(near)){if(v!==a&&!wrong.includes(v)&&Math.abs(v)<=16)wrong.push(v);if(wrong.length===3)break}
+  return shuffle([a,...wrong]).map(v=>({label:num(v),val:v,ok:v===a}));
+}
+const stepsFor=q=>q.steps||calcSteps(q);
+function hintFor(q){
+  if(q.hint)return rich(q.hint);
+  return rich("Start with what you know: "+q.known.map(k=>k[3]).join(" ")+" Then make the total equal "+num(q.q)+".");
+}
+function diagnose(q,v){
+  if(v===null||typeof v!=="number"||typeof q.ans!=="number")return"Compare your method with the steps below.";
+  if(q.ans!==0&&v===-q.ans)return"Your number is the right size, but the <b>sign</b> is reversed. The total must balance to the overall charge.";
+  if(q.kind==="calc"){
+    if(q.n>1&&v===q.q-q.sum)return"That is the total for <b>all "+q.n+" "+q.t+" atoms</b>. Divide by "+q.n+".";
+    if(q.q!==0&&v===(0-q.sum)/q.n)return"It looks like you made the total 0. This is an ion, so the total must equal <b>"+num(q.q)+"</b>.";
+    if(q.known.some(k=>k[2]>1))return"Check that you multiplied each known value by its <b>number of atoms</b>.";
+    return"Check your equation: all oxidation numbers must add up to <b>"+num(q.q)+"</b>.";
+  }
+  if(q.cat==="free")return"This is a free element, so no electrons are shifted to another element.";
+  return"Look again at which rule applies to this particle.";
+}
+
+/* ---------- storage ---------- */
+const KEY="oxnum-v1";
+let mem={runs:[],current:null,sound:true,timer:1,unlockAll:false};
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&Array.isArray(s.runs))mem=Object.assign(mem,s)}catch(e){}
+let canStore=true;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(mem))}catch(e){canStore=false}}
+const run=()=>mem.runs.find(r=>r.id===mem.current);
+function newRun(name){
+  const r={id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),name,date:new Date().toISOString(),best:[0,0,0,0],stars:[0,0,0,0],pct:[null,null,null,null],log:[],badges:[],maxStreak:0,fast:0};
+  mem.runs.push(r);mem.current=r.id;save();return r;
+}
+const totalScore=r=>r.best.reduce((a,b)=>a+b,0);
+const accuracy=r=>r.log.length?Math.round(100*r.log.filter(a=>a.ok).length/r.log.length):0;
+const passed=r=>r.pct.filter(p=>p!==null&&p>=70).length;
+const unlocked=(r,i)=>mem.unlockAll||i===0||(r.pct[i-1]!==null&&r.pct[i-1]>=70);
+const starStr=n=>'<span class="stars" aria-label="'+n+' of 3 stars">'+"★".repeat(n)+"<i>"+"★".repeat(3-n)+"</i></span>";
+function rank(r){
+  const p=passed(r),a=accuracy(r);
+  if(p===4&&a>=90)return["🏆","Master Chemist","Outstanding! You can handle rules, ions, exceptions and transition metals. Try to teach one boss question to a classmate."];
+  if(p===4)return["🥇","Redox Expert","Great work, you beat all four levels. Review your missed questions below to aim for Master Chemist."];
+  if(p>=2)return["🥈","Skilled Analyst","Good progress. Keep using the method: list known values, multiply by atom count, then make the sum equal the charge."];
+  if(p===1)return["🥉","Lab Apprentice","You have a start. Practise writing the equation with x before you choose an answer."];
+  return["🧪","Lab Trainee","Every chemist starts here. Read the rules again, use your hints, and try Level 1 once more."];
+}
+const BADGES=[
+ ["first","⚗️","First Reaction","First correct answer"],["s3","🔥","Chain Reaction","3 correct in a row"],["s7","🚀","Catalyst","7 correct in a row"],
+ ["fast","⏱️","Fast Kinetics","5 correct answers in under 10 s"],["perfect","💎","Pure Sample","100% on a level"],["solo","🧠","Free Thinker","Pass a level with no hints"],
+ ["l1","📘","Rule Keeper","Pass Level 1"],["l2","🔍","Number Detective","Pass Level 2"],["l3","⚡","Ion Tamer","Pass Level 3"],["l4","🐉","Boss Slayer","Pass Level 4"]
+];
+function award(id){const r=run();if(r.badges.includes(id))return;r.badges.push(id);const b=BADGES.find(x=>x[0]===id);toast(b[1]+" Badge earned: "+b[2])}
+function toast(m){const d=document.createElement("div");d.textContent=m;$("#toast").appendChild(d);setTimeout(()=>d.remove(),2600)}
+
+/* ---------- effects ---------- */
+let ac;
+function beep(notes){
+  if(!mem.sound)return;
+  try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();
+    notes.forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.1;o.frequency.value=f;o.type="triangle";g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+.18);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.2)});
+  }catch(e){}
+}
+function confetti(n){
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  const c=$("#fx"),x=c.getContext("2d");c.width=innerWidth;c.height=innerHeight;
+  const cols=["#2ee6ff","#ff5fb7","#ffd23f","#3ef08b"],ps=Array.from({length:n},()=>({x:c.width/2,y:c.height*.45,vx:(Math.random()-.5)*16,vy:-Math.random()*14-3,s:5+Math.random()*7,c:cols[Math.random()*4|0]}));
+  let f=0;cancelAnimationFrame(confetti.id);
+  (function tick(){x.clearRect(0,0,c.width,c.height);ps.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.45;x.fillStyle=p.c;x.fillRect(p.x,p.y,p.s,p.s*.6)});if(++f<90)confetti.id=requestAnimationFrame(tick);else x.clearRect(0,0,c.width,c.height)})();
+}
+["H₂O","e⁻","Fe³⁺","O₂","SO₄²⁻","Na⁺","⚛","🧪","Cu","MnO₄⁻","+7","−2","Cr","NH₃"].forEach((s,i)=>{const e=document.createElement("span");e.textContent=s;e.style.cssText=`left:${(i*7.3)%96}%;font-size:${1.2+(i%4)*.5}rem;animation-duration:${18+(i*5)%17}s;animation-delay:-${(i*3.7)%20}s;color:${["#2ee6ff","#ff5fb7","#ffd23f","#3ef08b"][i%4]}`;$("#bg").appendChild(e)});
+
+/* ---------- screens ---------- */
+let game=null,timerId=null,screen="home";
+function show(name,html){
+  screen=name;clearInterval(timerId);
+  const r=run();
+  $("#app").innerHTML=`<nav><span class="brand">⚛ Oxidation Number Challenge</span>
+  <button class="small" data-go="home">Home</button>
+  ${r?'<button class="small" data-go="map">Levels</button>':""}
+  <button class="small" data-go="board">Leaderboard</button>
+  <button class="small" data-go="teacher">Teacher</button>
+  <button class="small" data-act="sound" aria-label="Toggle sound">${mem.sound?"🔊":"🔇"}</button></nav>${html}`;
+  scrollTo(0,0);
+}
+function home(){
+  game=null;const r=run();
+  show("home",`<section class="card hero center"><div class="flask">🧪</div><h1>OXIDATION NUMBER<br>CHALLENGE</h1>
+  <p class="muted">4 levels · 40 questions · stars, badges and a leaderboard. No account needed.</p>
+  <form id="nameForm" class="row c" style="margin-top:1rem"><input id="name" maxlength="20" placeholder="Your name or team name" aria-label="Your name or team name" required autocomplete="off"><button class="primary">Start new game ▶</button></form>
+  ${r?`<p style="margin-top:.8rem"><button data-go="map">Continue as ${esc(r.name)}</button></p>`:""}</section>
+  <section class="card"><h2>📜 The rules you need</h2><ul class="rules">
+  <li>A free element is <b>0</b> (O<sub>2</sub>, Fe, S<sub>8</sub>).</li><li>A monatomic ion equals its charge (Mg<sup>2+</sup> is <b>+2</b>).</li>
+  <li>In compounds, Group 1 is <b>+1</b>, Group 2 is <b>+2</b>, and fluorine is <b>−1</b>.</li>
+  <li>Oxygen is usually <b>−2</b>. Exceptions: peroxides (−1), superoxides (−1/2), compounds with fluorine (positive).</li>
+  <li>Hydrogen is usually <b>+1</b>. Exception: metal hydrides (−1).</li>
+  <li>All oxidation numbers add up to the total charge.</li></ul>
+  <h3>🎮 How to score</h3><p>10 points per correct answer. Streak bonus: +2 for the 2nd correct in a row, +4 for the 3rd, up to +10. Score 70% to unlock the next level. You get 3 hints per level.</p></section>`);
+}
+function map(){
+  game=null;const r=run();if(!r)return home();
+  show("map",`<div class="stats"><div class="stat"><small>PLAYER</small><strong style="font-size:1.1rem;overflow-wrap:anywhere">${esc(r.name)}</strong></div><div class="stat"><small>SCORE</small><strong>${totalScore(r)}</strong></div><div class="stat"><small>ACCURACY</small><strong>${r.log.length?accuracy(r)+"%":"–"}</strong></div><div class="stat"><small>STARS</small><strong>${r.stars.reduce((a,b)=>a+b,0)}/12</strong></div></div>
+  <section class="card"><h2>Choose a level</h2><div class="bar" title="Levels passed"><div style="width:${passed(r)*25}%"></div></div><p class="muted">${passed(r)} of 4 levels passed</p>
+  <div class="grid" style="margin-top:.8rem">${LEVELS.map((l,i)=>`<button class="level" style="border-top-color:${l.col}" data-level="${i}" ${unlocked(r,i)?"":"disabled"}><b>${unlocked(r,i)?l.icon:"🔒"} Level ${i+1}</b><b>${l.name}</b><span>${unlocked(r,i)?l.desc:"Score 70% on Level "+i+" to unlock."}</span>${starStr(r.stars[i])}<span>${r.pct[i]===null?"Not played":"Best: "+r.best[i]+" pts · "+r.pct[i]+"%"}</span></button>`).join("")}</div>
+  <p class="center" style="margin-top:1rem"><button class="primary" data-go="results">Finish and see my results 🏁</button></p></section>
+  <section class="card"><h2>🎖 Badges</h2>${badgeGrid(r)}</section>`);
+}
+const badgeGrid=r=>`<div class="badges">${BADGES.map(b=>`<div class="badge ${r.badges.includes(b[0])?"":"off"}"><div>${b[1]}</div><b>${b[2]}</b><small>${b[3]}</small></div>`).join("")}</div>`;
+
+function startLevel(i){
+  if(!run()||!unlocked(run(),i))return;
+  game={level:i,items:buildLevel(i),i:0,score:0,correct:0,streak:0,hints:3,usedHint:false};
+  question();
+}
+function question(){
+  const g=game,it=g.items[g.i],q=it.q,l=LEVELS[g.level];
+  g.done=false;g.hinted=false;
+  g.limit=mem.timer?Math.round(l.time*mem.timer):0;
+  g.left=g.limit;g.startAt=Date.now();
+  let prompt;
+  if(q.kind==="calc")prompt="Find the oxidation number of <b>"+q.t+"</b>"+(q.n>1?" (each atom)":"")+".";
+  else prompt=q.prompt;
+  const formula=q.f?`<div class="formula">${fm(q.f,q.t)}</div>`:"";
+  let body;
+  if(it.mode==="mc")body=`<div class="opts">${it.options.map((o,k)=>`<button data-opt="${k}" class="${o.label.length>9?"long":""}">${esc(o.label)}</button>`).join("")}</div>`;
+  else if(it.mode==="type")body=`<form id="typeForm"><div class="entry"><input id="ans" class="num" inputmode="text" autocomplete="off" aria-label="Your answer" placeholder="?"></div>${pad()}<p class="center muted">Type the missing number, for example +3 or −2. No sign means positive.</p><p class="center"><button class="primary">Check answer ✔</button></p></form>`;
+  else{
+    const k=q.known.map(k=>fm(k[0])).join(" and ");
+    body=`<form id="stepForm"><div class="step"><label for="s1">Step 1: Total of all the known parts (${k})</label><input id="s1" class="num" autocomplete="off"></div>
+    <div class="step"><label for="s2">Step 2: So what must ${q.n>1?"all "+q.n+" "+q.t+" atoms":"the "+q.t+" atom"} add up to?</label><input id="s2" class="num" autocomplete="off"></div>
+    <div class="step"><label for="s3">Step 3: Oxidation number of ${q.n>1?"each "+q.t+" atom":q.t}</label><input id="s3" class="num" autocomplete="off"></div>${pad()}<p class="center muted">All three steps must be correct. No sign means positive.</p><p class="center"><button class="primary">Check my steps ✔</button></p></form>`;
+  }
+  show("play",`<div class="stats"><div class="stat"><small>LEVEL</small><strong>${l.icon} ${g.level+1}</strong></div><div class="stat"><small>SCORE</small><strong id="score">${g.score}</strong></div><div class="stat"><small>STREAK</small><strong id="streak">🔥 ${g.streak}</strong></div><div class="stat"><small>TIME</small><strong id="time">${g.limit?g.left:"∞"}</strong></div></div>
+  <div class="row" style="justify-content:space-between"><b>Question ${g.i+1} of ${g.items.length}</b><span class="muted">${g.correct} correct · need ${PASS} to pass</span></div>
+  <div class="bar" role="progressbar" aria-valuenow="${g.i}" aria-valuemax="${PER}"><div id="prog" style="width:${100*g.i/PER}%"></div></div>
+  ${g.limit?'<div class="bar time" id="tbar"><div style="width:100%"></div></div>':""}
+  <section class="card">${formula}<p class="prompt">${prompt}</p>${body}<div id="hintBox"></div>
+  <div class="row" style="justify-content:space-between;margin-top:.8rem"><button id="hintBtn" data-act="hint" ${g.hints?"":"disabled"}>💡 Hint (${g.hints} left)</button><button class="small" data-go="map">Quit level</button></div></section><div id="fb"></div>`);
+  g.focus=$(".num");
+  if(g.focus&&matchMedia("(pointer:fine)").matches)g.focus.focus({preventScroll:true});
+  if(g.limit){
+    const end=Date.now()+g.limit*1000;
+    timerId=setInterval(()=>{
+      const ms=end-Date.now();g.left=Math.max(0,Math.ceil(ms/1000));
+      $("#time").textContent=g.left;const b=$("#tbar");b.firstChild.style.width=Math.max(0,ms/g.limit/10)+"%";b.classList.toggle("low",g.left<=10);
+      if(ms<=0)answer(false,null,"Time ran out",true);
+    },200);
+  }
+}
+const pad=()=>`<div class="pad">${["+","−","0","1","2","3","4","5","6","7","8","9","⌫","Clear"].map(k=>`<button type="button" data-key="${k}">${k}</button>`).join("")}</div>`;
+function key(k){
+  const e=game&&game.focus;if(!e||game.done)return;
+  let v=e.value;
+  if(k==="Clear")v="";else if(k==="⌫")v=v.slice(0,-1);
+  else if(k==="+"||k==="−")v=k+v.replace(/^[+\-−]/,"");
+  else v+=k;
+  e.value=v.slice(0,4);
+}
+function parseNum(s){s=s.trim().replace(/−/g,"-").replace(/\s/g,"");let m=s.match(/^([+-]?)(\d{1,2})$/)||null;if(m)return(m[1]==="-"?-1:1)*+m[2]||0;m=s.match(/^(\d{1,2})([+-])$/);if(m)return(m[2]==="-"?-1:1)*+m[1]||0;return null}
+
+function answer(ok,value,given,timedOut,note){
+  const g=game;if(!g||g.done)return;g.done=true;clearInterval(timerId);
+  const r=run(),it=g.items[g.i],q=it.q;
+  let gain=0,bonus=0;
+  if(ok){
+    g.streak++;g.correct++;bonus=Math.min(10,(g.streak-1)*2);gain=10+bonus;g.score+=gain;
+    award("first");if(g.streak>=3)award("s3");if(g.streak>=7)award("s7");
+    if(Date.now()-g.startAt<10000&&++r.fast>=5)award("fast");
+    r.maxStreak=Math.max(r.maxStreak,g.streak);beep([523,659,784]);confetti(g.streak>=3?110:50);
+  }else{g.streak=0;beep([220,165])}
+  const right=q.kind==="text"?q.right:(typeof q.ans==="number"?num(q.ans):q.ans);
+  const label=q.kind==="calc"?q.t+" in "+fm(q.f):(q.f&&q.t?q.t+" in "+fm(q.f):(q.f?"Sum for "+fm(q.f):q.prompt));
+  r.log.push({id:q.id,level:g.level+1,label,ok,given,right,hint:g.hinted,timeout:!!timedOut});
+  save();
+  document.querySelectorAll("[data-opt]").forEach(b=>{const o=it.options[+b.dataset.opt];b.disabled=true;if(o.ok)b.classList.add("right");else if(o.label===given)b.classList.add("wrong")});
+  document.querySelectorAll(".card form input,.card form button,#hintBtn").forEach(e=>e.disabled=true);
+  $("#score").textContent=g.score;$("#streak").textContent="🔥 "+g.streak;$("#prog").style.width=100*(g.i+1)/PER+"%";
+  const head=ok?["🎉 Correct! +"+gain+" points"+(bonus?" (includes +"+bonus+" streak bonus)":""),"Here is why:"]
+    :[timedOut?"⏰ Time is up. Let’s solve it together.":"🔬 Not quite yet. Let’s solve it together.",(timedOut?"Next time, write down the known values first.":note||diagnose(q,value))];
+  $("#fb").innerHTML=`<section class="card feedback ${ok?"good":"bad"}" aria-live="polite"><h2>${head[0]}</h2><p>${head[1]}</p>${ok?"":`<p>Correct answer: <b style="font-size:1.4rem">${esc(right)}</b></p>`}<ol>${stepsFor(q).map(s=>"<li>"+s+"</li>").join("")}</ol><button class="primary" id="next" data-act="next">${g.i+1<g.items.length?"Next question ➜":"See level result 🏁"}</button></section>`;
+  const n=$("#next");n.focus({preventScroll:true});n.scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+function next(){if(!game)return;game.i++;if(game.i<game.items.length)question();else endLevel()}
+function endLevel(){
+  const g=game,r=run(),i=g.level,pct=Math.round(100*g.correct/g.items.length),ok=pct>=70,stars=pct===100?3:pct>=90?2:ok?1:0;
+  r.best[i]=Math.max(r.best[i],g.score);r.pct[i]=Math.max(r.pct[i]||0,pct);r.stars[i]=Math.max(r.stars[i],stars);
+  if(ok){award("l"+(i+1));if(!g.usedHint)award("solo")}
+  if(pct===100)award("perfect");
+  save();game=null;
+  show("levelEnd",`<section class="card center"><div class="flask">${ok?"🎉":"💪"}</div><h2>${ok?"Level "+(i+1)+" complete!":"Almost there!"}</h2><div style="font-size:2.2rem">${starStr(stars)}</div>
+  <p style="font-size:1.3rem"><b>${g.correct}/${g.items.length}</b> correct (${pct}%) · <b>${g.score}</b> points</p>
+  <p class="muted">${ok?(i<3?"Level "+(i+2)+" is now unlocked.":"You defeated the Boss Challenge!"):"You need 70% to pass. Questions will be mixed again when you retry."}</p>
+  <div class="row c" style="margin-top:1rem">${ok&&i<3?`<button class="primary" data-level="${i+1}">Next level ➜</button>`:""}${ok&&i===3?'<button class="primary" data-go="results">Final results 🏆</button>':""}<button data-level="${i}">Retry level</button><button data-go="map">All levels</button></div></section>`);
+  if(ok){confetti(160);beep([523,659,784,1047])}
+}
+function results(){
+  const r=run();if(!r)return home();const k=rank(r),missed=r.log.filter(a=>!a.ok);
+  show("results",`<section class="card center"><div class="flask">${k[0]}</div><h2>Final results: ${esc(r.name)}</h2><p style="font-size:1.6rem;color:var(--yellow)" class="display">${k[1]}</p>
+  <div class="stats" style="margin-top:.8rem"><div class="stat"><small>TOTAL SCORE</small><strong>${totalScore(r)}</strong></div><div class="stat"><small>ACCURACY</small><strong>${accuracy(r)}%</strong></div><div class="stat"><small>LEVELS PASSED</small><strong>${passed(r)}/4</strong></div><div class="stat"><small>BEST STREAK</small><strong>${r.maxStreak}</strong></div></div>
+  <p>${k[2]}</p><div class="row c" style="margin-top:1rem"><button class="primary" data-act="again">🔁 Play Again</button><button data-go="board">Leaderboard</button><button data-act="code">Copy result code for teacher</button></div><div id="out"></div></section>
+  <section class="card"><h2>Level stars</h2>${LEVELS.map((l,i)=>`<p>${starStr(r.stars[i])} Level ${i+1}: ${l.name} ${r.pct[i]===null?"(not played)":"("+r.pct[i]+"%)"}</p>`).join("")}</section>
+  <section class="card"><h2>🎖 Badges</h2>${badgeGrid(r)}</section>
+  <section class="card"><h2>🔎 Questions to review</h2>${missed.length?table(["Level","Question","Your answer","Correct"],missed.map(a=>[a.level,a.label,esc(a.given),"<b>"+esc(a.right)+"</b>"])):"<p>No mistakes recorded. Excellent!</p>"}</section>`);
+}
+const table=(h,rows,cls)=>`<div class="scroll"><table><thead><tr>${h.map(x=>"<th>"+x+"</th>").join("")}</tr></thead><tbody>${rows.map((r,i)=>`<tr class="${cls?cls(i):""}">${r.map(c=>"<td>"+c+"</td>").join("")}</tr>`).join("")}</tbody></table></div>`;
+function board(){
+  game=null;const l=mem.runs.filter(r=>r.log.length).sort((a,b)=>totalScore(b)-totalScore(a)||accuracy(b)-accuracy(a)).slice(0,20);
+  show("board",`<section class="card"><h2>🏆 Leaderboard</h2>${l.length?table(["Rank","Name","Score","Accuracy","Stars","Level"],l.map((r,i)=>[["🥇","🥈","🥉"][i]||i+1,esc(r.name),"<b>"+totalScore(r)+"</b>",accuracy(r)+"%",r.stars.reduce((a,b)=>a+b,0)+"/12",rank(r)[1]]),i=>l[i].id===mem.current?"me":""):"<p>No scores yet. Be the first!</p>"}<p class="muted" style="margin-top:.7rem">Total score is the sum of your best score on each level. This list shows games saved on this device.</p></section>`);
+}
+function teacher(){
+  game=null;const rs=mem.runs.filter(r=>r.log.length);
+  const all=rs.flatMap(r=>r.log),m={};
+  all.forEach(a=>{const x=m[a.id]||(m[a.id]={label:a.label,level:a.level,right:a.right,n:0,w:0,h:0,t:0,g:{}});x.n++;if(a.hint)x.h++;if(!a.ok){x.w++;if(a.timeout)x.t++;else x.g[a.given]=(x.g[a.given]||0)+1}});
+  const hard=Object.values(m).filter(x=>x.w).sort((a,b)=>b.w/b.n-a.w/a.n||b.w-a.w).slice(0,15);
+  const acc=all.length?Math.round(100*all.filter(a=>a.ok).length/all.length):0;
+  show("teacher",`<section class="card"><h2>👩‍🏫 Teacher dashboard</h2><div class="stats"><div class="stat"><small>GAMES</small><strong>${rs.length}</strong></div><div class="stat"><small>ANSWERS</small><strong>${all.length}</strong></div><div class="stat"><small>CLASS ACCURACY</small><strong>${all.length?acc+"%":"–"}</strong></div></div>
+  <h3>Student scores</h3>${rs.length?table(["Student","Score","Accuracy","Correct","L1","L2","L3","L4",""],rs.map(r=>[esc(r.name)+'<br><small class="muted">'+esc(r.date.slice(0,10))+"</small>",totalScore(r),accuracy(r)+"%",r.log.filter(a=>a.ok).length+"/"+r.log.length,...r.pct.map(p=>p===null?"–":p+"%"),`<button class="small" data-detail="${esc(r.id)}">Details</button>`])):"<p>No games played on this device yet.</p>"}
+  <div id="detail"></div>
+  <h3>Most difficult questions</h3>${hard.length?table(["Question","Level","Missed","Common wrong answer","Correct","Hints"],hard.map(x=>{const c=Object.entries(x.g).sort((a,b)=>b[1]-a[1])[0];return[x.label,x.level,x.w+"/"+x.n+" ("+Math.round(100*x.w/x.n)+"%)",c?esc(c[0]):"time out",esc(x.right),x.h]})):"<p>No missed questions yet.</p>"}</section>
+  <section class="card"><h2>📥 Collect scores from other devices</h2><p>Students press <b>Copy result code for teacher</b> on their results screen and send you the code. Paste one or more codes here, one per line.</p><textarea id="codes" aria-label="Result codes"></textarea><div class="row"><button data-act="import">Add results</button><button data-act="csv">Copy scores as spreadsheet text</button></div><div id="out"></div></section>
+  <section class="card"><h2>⚙️ Classroom settings</h2><div class="row"><label for="timer"><b>Timer</b></label><select id="timer"><option value="1">Normal</option><option value="1.5">Extra time (×1.5)</option><option value="2">Double time</option><option value="0">Off</option></select></div>
+  <p style="margin-top:.7rem"><label><input type="checkbox" id="unlock" ${mem.unlockAll?"checked":""}> Unlock all levels (for demonstrations)</label></p>
+  <p style="margin-top:.7rem"><button data-act="clear">Delete all saved results</button></p>${canStore?"":'<p class="tip">This browser is blocking storage. Results will be lost when the page closes.</p>'}</section>`);
+  $("#timer").value=String(mem.timer);
+}
+function detail(id){
+  const r=mem.runs.find(x=>x.id===id);if(!r)return;
+  $("#detail").innerHTML=`<h3>${esc(r.name)}: every answer</h3>${table(["Level","Question","Answer","Correct","Result"],r.log.map(a=>[a.level,a.label,esc(a.given),esc(a.right),a.ok?"✅":"❌"]))}`;
+  $("#detail").scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+function copyOut(text,msg){
+  const o=$("#out");o.innerHTML='<p class="tip"></p><textarea readonly aria-label="Text to copy"></textarea>';
+  const t=o.querySelector("textarea"),p=o.querySelector("p");t.value=text;
+  const manual=()=>{p.textContent="Select all the text below and copy it.";t.select()};
+  try{navigator.clipboard.writeText(text).then(()=>p.textContent=msg,manual)}catch(e){manual()}
+}
+const encode=r=>"OXN1:"+btoa(unescape(encodeURIComponent(JSON.stringify(r))));
+/* Imported codes are rebuilt field by field. Question labels come from this file's own bank, never from the code. */
+function clean(o){
+  const n=(v,max)=>Math.max(0,Math.min(max,Math.round(+v)||0)),arr=v=>Array.isArray(v)?v:[];
+  const bank=new Map([...L1,...L2core,...L2more,...L3,...L4core,...L4more].map(q=>[q.id,q]));
+  const log=arr(o.log).slice(0,2000).filter(a=>a&&bank.has(a.id)).map(a=>{const q=bank.get(a.id);return{id:q.id,level:Math.max(1,n(a.level,4)),label:q.kind==="calc"||(q.f&&q.t)?q.t+" in "+fm(q.f):(q.f?"Sum for "+fm(q.f):q.prompt),ok:!!a.ok,given:String(a.given).slice(0,60),right:q.kind==="text"?q.right:(typeof q.ans==="number"?num(q.ans):q.ans),hint:!!a.hint,timeout:!!a.timeout}});
+  if(typeof o.id!=="string"||typeof o.name!=="string"||!log.length)throw 0;
+  const four=(f)=>[0,1,2,3].map(f);
+  return{id:o.id.replace(/\W/g,"").slice(0,20),name:o.name.slice(0,20),date:String(o.date).slice(0,24),best:four(i=>n(arr(o.best)[i],200)),stars:four(i=>n(arr(o.stars)[i],3)),pct:four(i=>arr(o.pct)[i]==null?null:n(o.pct[i],100)),log,badges:arr(o.badges).filter(b=>BADGES.some(x=>x[0]===b)),maxStreak:n(o.maxStreak,999),fast:n(o.fast,999)};
+}
+function importCodes(){
+  let good=0,bad=0;
+  $("#codes").value.split(/\s+/).filter(Boolean).forEach(c=>{try{if(!c.startsWith("OXN1:"))throw 0;const r=clean(JSON.parse(decodeURIComponent(escape(atob(c.slice(5))))));const i=mem.runs.findIndex(x=>x.id===r.id);if(i<0)mem.runs.push(r);else mem.runs[i]=r;good++}catch(e){bad++}});
+  save();teacher();toast(good+" result(s) added"+(bad?", "+bad+" code(s) not readable":""));
+}
+function csv(){
+  const rows=[["Student","Date","Score","Accuracy %","Answered","Level 1 %","Level 2 %","Level 3 %","Level 4 %"]].concat(mem.runs.filter(r=>r.log.length).map(r=>[r.name.replace(/^[=+\-@]/,"'$&").replace(/\t/g," "),r.date.slice(0,10),totalScore(r),accuracy(r),r.log.length,...r.pct.map(p=>p===null?"":p)]));
+  copyOut(rows.map(r=>r.join("\t")).join("\n"),"Copied. Paste into Excel or Google Sheets.");
+}
+
+/* ---------- events ---------- */
+const GO={home,map,board,teacher,results};
+let armed=0;
+document.addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b||b.disabled)return;const d=b.dataset;
+  if(d.go)return GO[d.go]();
+  if(d.level!==undefined)return startLevel(+d.level);
+  if(d.detail)return detail(d.detail);
+  if(d.key)return key(d.key);
+  if(d.opt!==undefined&&game&&!game.done){const o=game.items[game.i].options[+d.opt];return answer(o.ok,o.val===undefined?null:o.val,o.label)}
+  switch(d.act){
+    case"sound":mem.sound=!mem.sound;save();b.textContent=mem.sound?"🔊":"🔇";break;
+    case"hint":if(game&&!game.done&&game.hints&&!game.hinted){game.hints--;game.hinted=game.usedHint=true;$("#hintBox").innerHTML='<p class="tip">💡 '+hintFor(game.items[game.i].q)+"</p>";b.textContent="💡 Hint ("+game.hints+" left)";b.disabled=true}break;
+    case"next":next();break;
+    case"again":newRun(run().name);map();break;
+    case"code":copyOut(encode(run()),"Result code copied. Send it to your teacher.");break;
+    case"import":importCodes();break;
+    case"csv":csv();break;
+    case"clear":if(Date.now()-armed<4000){mem.runs=[];mem.current=null;save();teacher();toast("All results deleted")}else{armed=Date.now();b.textContent="Tap again to confirm delete"}break;
+  }
+});
+document.addEventListener("submit",e=>{
+  e.preventDefault();
+  if(e.target.id==="nameForm"){const n=$("#name").value.trim();if(n){newRun(n);map()}return}
+  if(!game||game.done)return;const q=game.items[game.i].q;
+  if(e.target.id==="typeForm"){
+    const v=parseNum($("#ans").value);if(v===null)return toast("Enter a whole number, such as +3 or −2");
+    answer(v===q.ans,v,num(v));
+  }
+  if(e.target.id==="stepForm"){
+    const el=["#s1","#s2","#s3"].map($),v=el.map(x=>parseNum(x.value));
+    if(v.includes(null))return toast("Fill in all three steps with whole numbers");
+    const want=[q.sum,q.q-q.sum,q.ans],bad=v.map((x,i)=>x!==want[i]);
+    el.forEach((x,i)=>x.classList.add(bad[i]?"bad":"right-box"));
+    const first=bad.indexOf(true);
+    const note=first<0?"":["Check <b>Step 1</b>: multiply each known value by its number of atoms, then add. It should be "+num(want[0])+".","Check <b>Step 2</b>: subtract the known total from the overall charge ("+num(q.q)+"). It should be "+num(want[1])+".","Check <b>Step 3</b>: share the Step 2 total equally between "+q.n+" atom(s)."][first];
+    answer(first<0,v[2],v.map(num).join(", "),false,note);
+  }
+});
+document.addEventListener("focusin",e=>{if(game&&e.target.classList.contains("num"))game.focus=e.target});
+document.addEventListener("change",e=>{
+  if(e.target.id==="timer"){mem.timer=+e.target.value;save()}
+  if(e.target.id==="unlock"){mem.unlockAll=e.target.checked;save()}
+});
+document.addEventListener("keydown",e=>{
+  if(screen!=="play"||!game||game.done||e.target.tagName==="INPUT"||e.ctrlKey||e.metaKey)return;
+  const b=document.querySelector('[data-opt="'+(+e.key-1)+'"]');if(b)b.click();
+});
+home();
+</script>
+</body>
+</html>
